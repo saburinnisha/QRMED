@@ -25,7 +25,7 @@ export default function LandingPage({
             className="text-xl font-bold tracking-tight"
             style={{ color: "oklch(0.97 0.005 240)" }}
           >
-            MediRecord
+            QR-MED
           </span>
         </div>
         <div
@@ -36,7 +36,7 @@ export default function LandingPage({
             border: "1px solid oklch(0.55 0.12 195 / 0.3)",
           }}
         >
-          Secure Medical Records Platform
+          QR-Based Medical Records Platform
         </div>
       </header>
 
@@ -62,7 +62,7 @@ export default function LandingPage({
               }}
             >
               <Shield className="w-3.5 h-3.5" />
-              HIPAA-Compliant Record Management
+              Safe and Secure
             </div>
             <h1
               className="text-5xl md:text-6xl font-bold mb-5 tracking-tight leading-tight"
