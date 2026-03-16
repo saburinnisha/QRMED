@@ -59,6 +59,24 @@ app.get('/health', (req, res) => {
   res.json({ status: 'healthy', timestamp: new Date().toISOString() });
 });
 
+// Debug endpoint - shows which Supabase is connected
+app.get('/debug', async (req, res) => {
+  const url = process.env.SUPABASE_URL || 'NOT SET';
+  const keyPrefix = process.env.SUPABASE_ANON_KEY ? process.env.SUPABASE_ANON_KEY.substring(0, 30) + '...' : 'NOT SET';
+  
+  const { count: doctorCount } = await supabase.from('hospital_doctors').select('*', { count: 'exact', head: true });
+  const { count: recordCount } = await supabase.from('patient_records').select('*', { count: 'exact', head: true });
+  const { count: credCount } = await supabase.from('patient_credentials').select('*', { count: 'exact', head: true });
+  
+  res.json({
+    supabase_url: url,
+    anon_key_prefix: keyPrefix,
+    doctors: doctorCount,
+    patient_records: recordCount,
+    patient_credentials: credCount
+  });
+});
+
 // Initialize default admin
 async function initializeAdmin() {
   try {
