@@ -307,17 +307,7 @@ export default function HospitalDashboard({
       {/* Footer */}
       <footer className="py-6 text-center">
         <p className="text-xs" style={{ color: "oklch(0.7 0.02 255)" }}>
-          © 2026. Built with{" "}
-          <span style={{ color: "oklch(0.65 0.18 25)" }}>♥</span> using{" "}
-          <a
-            href="https://caffeine.ai"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-2 hover:opacity-80 transition-opacity"
-            style={{ color: "oklch(0.5 0.1 195)" }}
-          >
-            caffeine.ai
-          </a>
+          © 2026.
         </p>
       </footer>
     </div>
