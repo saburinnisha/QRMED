@@ -208,16 +208,7 @@ export default function LoginForm({
                 border: "1px solid oklch(1 0 0 / 0.08)",
               }}
             >
-              <p
-                className="text-xs"
-                style={{ color: "oklch(0.5 0.04 255)" }}
-              >
-                <span className="font-medium" style={{ color: "oklch(0.6 0.04 255)" }}>
-                  Default admin credentials:{" "}
-                </span>
-                <span className="font-mono">admin</span> /{" "}
-                <span className="font-mono">admin123</span>
-              </p>
+              
             </div>
           )}
         </div>
