@@ -11,7 +11,7 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 console.log('='.repeat(50));
-console.log('Starting MediRecord Backend Server');
+console.log('Starting MediRecord Backend Server v2');
 console.log('='.repeat(50));
 console.log('PORT:', PORT);
 console.log('NODE_ENV:', process.env.NODE_ENV || 'development');
