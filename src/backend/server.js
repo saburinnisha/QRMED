@@ -62,37 +62,32 @@ app.get('/health', (req, res) => {
 // Initialize default admin
 async function initializeAdmin() {
   try {
-    const { data, error } = await supabase
+    // Count all doctors
+    const { count, error: countError } = await supabase
       .from('hospital_doctors')
-      .select('username')
-      .eq('username', 'admin')
-      .single();
+      .select('*', { count: 'exact', head: true });
 
-    if (error && error.code !== 'PGRST116') {
-      console.error('Error checking for admin:', error);
-      throw error;
-    }
+    console.log('Doctor count:', count, 'Error:', countError);
 
-    if (!data) {
+    if (countError || count === 0) {
+      console.log('Creating default admin...');
       const hashedPassword = await bcrypt.hash('admin123', 10);
-      const { error: insertError } = await supabase.from('hospital_doctors').insert({
+      const { data, error: insertError } = await supabase.from('hospital_doctors').insert({
         username: 'admin',
         password_hash: hashedPassword,
         is_admin: true
-      });
-      
+      }).select();
+
       if (insertError) {
         console.error('Error creating admin:', insertError);
-        throw insertError;
+      } else {
+        console.log('Default admin created successfully:', data);
       }
-      
-      console.log('Default admin created');
     } else {
-      console.log('Admin already exists');
+      console.log('Admin already exists, count:', count);
     }
   } catch (error) {
     console.error('Failed to initialize admin:', error);
-    throw error;
   }
 }
 
