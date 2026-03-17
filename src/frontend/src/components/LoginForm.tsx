@@ -50,7 +50,7 @@ export default function LoginForm({
             className="text-xl font-bold tracking-tight"
             style={{ color: "oklch(0.97 0.005 240)" }}
           >
-            MediRecord
+            QR-MED
           </span>
         </div>
 
