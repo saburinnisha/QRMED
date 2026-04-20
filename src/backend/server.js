@@ -187,15 +187,13 @@ app.post('/api/patient-records', async (req, res) => {
     
     console.log('Creating patient record:', patientRecord);
     
-    // Handle recordDate - it comes as nanoseconds, convert to milliseconds then to Date
+    // Handle recordDate - it may arrive as a number or a stringified BigInt in milliseconds
     let recordDate;
-    if (typeof patientRecord.recordDate === 'number') {
-      // If it's in nanoseconds (very large number), convert to milliseconds
-      if (patientRecord.recordDate > 1e15) {
-        recordDate = new Date(patientRecord.recordDate / 1_000_000);
-      } else {
-        recordDate = new Date(patientRecord.recordDate);
-      }
+    if (typeof patientRecord.recordDate === 'string') {
+      const parsed = Number(patientRecord.recordDate);
+      recordDate = Number.isFinite(parsed) ? new Date(parsed) : new Date();
+    } else if (typeof patientRecord.recordDate === 'number') {
+      recordDate = new Date(patientRecord.recordDate);
     } else {
       recordDate = new Date();
     }

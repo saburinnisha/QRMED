@@ -173,7 +173,7 @@ function InfoBlock({
 
 function formatDate(timestamp: bigint): string {
   try {
-    const ms = Number(timestamp) / 1_000_000;
+    const ms = Number(timestamp);
     return new Date(ms).toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",
